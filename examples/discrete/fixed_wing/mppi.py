@@ -43,7 +43,6 @@ from mpl_toolkits.mplot3d import Axes3D
 
 from mppi import MPPI
 from mppi.models.fixed_wing import FixedWing
-from mppi.models.fixed_wing.dynamics_jit import FixedWingJIT
 from mppi.models.fixed_wing.controller import NominalController, _quat_to_euler, _quat_rotate
 from mppi.models.fixed_wing.path_follower import PathFollower
 
@@ -52,6 +51,7 @@ if args.gpu:
     from mppi.models.fixed_wing.dynamics_gpu import FixedWingGPU
     ModelClass = FixedWingGPU
 elif args.jit:
+    from mppi.models.fixed_wing.dynamics_jit import FixedWingJIT
     ModelClass = FixedWingJIT
 else:
     ModelClass = FixedWing
